@@ -5,6 +5,10 @@ listed here.
 
 ## Unreleased
 
+- Build: fix taroko-sfp kernel build failure caused by `l34_neigh_add`
+  becoming unused when `CONFIG_GPON_FLOW_OFFLOAD` is disabled.  The
+  function is now guarded with `#ifdef CONFIG_GPON_FLOW_OFFLOAD`.
+
 - Board: ZTE F6005 (CIG G-97CP) port scaffolding. `ODI_BOARD=f6005` in the
   kernel Makefile selects the F6005 board-init replay and stubs the SFP
   optics/laser verbs (the F6005 is a box ONT with an internal BOSA, no SFP
