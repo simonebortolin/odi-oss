@@ -5,6 +5,24 @@ listed here.
 
 ## Unreleased
 
+- Build: fix `CONFIG_TARGET_SUBTARGET` not being set for hyphenated subtarget
+  names (e.g. `taroko-sfp`).  `scripts/target-metadata.pl` now applies
+  `confstr()` to subtarget names in Kconfig conditions, so the generated
+  symbol uses underscores (`TARGET_realtek_luna_taroko_sfp`) instead of the
+  invalid hyphenated form.  Without this fix, `BIN_DIR` lost its subtarget
+  component and all firmware images went to the wrong directory.
+
+- Build: enlarge kernel partition (k0) from 2240 KiB to 2816 KiB on F6005
+  and X100DG.  The GPON + Ethernet + bridge kernel does not fit in 2240 KiB
+  after LZMA compression; the extra 576 KiB comes from rootfs (r0), which
+  shrinks to 4224 KiB (F6005) / 4736 KiB (X100DG) — still sufficient for a
+  minimal OpenWrt SFP image.
+
+- Build: further kernel config pruning for taroko-sfp subtarget.  Disables
+  CPU frequency scaling, advanced routing (policy routing / multipath),
+  System V IPC, high-resolution timers, bridge VLAN filtering, switchdev
+  and L3 master device support — none needed on single-port SFP modules.
+
 - Build: fix taroko-sfp kernel build failure caused by `l34_neigh_add`
   becoming unused when `CONFIG_GPON_FLOW_OFFLOAD` is disabled.  The
   function is now guarded with `#ifdef CONFIG_GPON_FLOW_OFFLOAD`.
