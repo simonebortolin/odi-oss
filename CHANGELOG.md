@@ -23,6 +23,10 @@ listed here.
   System V IPC, high-resolution timers, bridge VLAN filtering, switchdev
   and L3 master device support — none needed on single-port SFP modules.
 
+- CI: remove taroko (WiFi router) subtarget from CI matrix.  The kernel
+  exceeds the flash partition on both X111W (3072 KiB) and V2801RGW
+  (2688 KiB); only the taroko-sfp (SFP ONUs) subtarget is built for now.
+
 - Build: fix taroko-sfp kernel build failure caused by `l34_neigh_add`
   becoming unused when `CONFIG_GPON_FLOW_OFFLOAD` is disabled.  The
   function is now guarded with `#ifdef CONFIG_GPON_FLOW_OFFLOAD`.
